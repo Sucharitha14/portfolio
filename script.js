@@ -1,4 +1,4 @@
-// ===== MOBILE MENU TOGGLE =====
+// ===== MOBILE MENU =====
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.querySelector('.nav-links');
 
@@ -6,50 +6,41 @@ hamburger.addEventListener('click', () => {
   navLinks.classList.toggle('open');
 });
 
-// ===== NAVBAR SCROLL SHADOW =====
-const navbar = document.getElementById('navbar');
-
-window.addEventListener('scroll', () => {
-  if (window.scrollY > 50) {
-    navbar.classList.add('navbar-scrolled');
-  } else {
-    navbar.classList.remove('navbar-scrolled');
-  }
+// Close nav on link click
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
 });
 
-// ===== ACTIVE NAV LINK ON SCROLL =====
+// ===== NAVBAR SCROLL =====
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('navbar-scrolled', window.scrollY > 40);
+});
+
+// ===== ACTIVE NAV LINK =====
 const sections = document.querySelectorAll('section');
 const navItems = document.querySelectorAll('.nav-links a');
 
 window.addEventListener('scroll', () => {
   let current = '';
   sections.forEach(section => {
-    const sectionTop = section.offsetTop - 100;
-    if (window.scrollY >= sectionTop) {
+    if (window.scrollY >= section.offsetTop - 120) {
       current = section.getAttribute('id');
     }
   });
-
   navItems.forEach(link => {
-    link.classList.remove('active');
-    if (link.getAttribute('href') === `#${current}`) {
-      link.classList.add('active');
-    }
+    link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
   });
 });
 
-// ===== FADE-IN ON SCROLL =====
-const faders = document.querySelectorAll('.fade-in');
-
+// ===== FADE IN ON SCROLL =====
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
+    if (entry.isIntersecting) entry.target.classList.add('visible');
   });
-}, { threshold: 0.15 });
+}, { threshold: 0.12 });
 
-faders.forEach(el => observer.observe(el));
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
 // ===== CONTACT FORM =====
 const form = document.getElementById('contact-form');
@@ -59,7 +50,5 @@ form.addEventListener('submit', (e) => {
   e.preventDefault();
   successMsg.style.display = 'block';
   form.reset();
-  setTimeout(() => {
-    successMsg.style.display = 'none';
-  }, 4000);
+  setTimeout(() => { successMsg.style.display = 'none'; }, 4000);
 });
